@@ -13,9 +13,10 @@
       - 대상: https://koreansumilim.github.io/ai-income-finder/
       - 링크는 새 창(target="_blank", rel="noopener")으로 열립니다.
 
-   3) 쿠팡 파트너스 배너 슬롯 — coupangBanner (2026-12-20 라이브 활성)
-      - enabled: true + url 입력 시 페이지 하단에 배너가 표시되고,
-        disclosure(파트너스 고지 문구)가 함께 노출됩니다.
+   3) 쿠팡 파트너스 배너 슬롯 — coupangMidBanner(중간) · coupangBanner(하단) (2026-12-20 라이브 활성)
+      - coupangMidBanner — 계산 결과 카드 바로 아래에 노출되는 은은한 추천 카드.
+      - coupangBanner — 페이지 하단에 노출되는 배너.
+      - enabled: true + url 입력 시 노출되고, disclosure(파트너스 고지 문구)가 함께 표시됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
 
    4) 문의·수정
@@ -44,8 +45,8 @@ window.SEVERANCE_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 배너 슬롯 (2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
-  coupangBanner: {
+  /* 쿠팡 파트너스 중간 추천 카드 (계산 결과 바로 아래 · 2026-12-20 라이브 활성) */
+  coupangMidBanner: {
     enabled: true,
     badge: '쿠팡 파트너스',
     title: '성공적인 이직·면접 준비를 위한 실전 가이드',
@@ -53,6 +54,18 @@ window.SEVERANCE_CALC_CONFIG = {
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
     url: 'https://link.coupang.com/a/jCZzBihqTY',
+    disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
+  },
+
+  /* 쿠팡 파트너스 하단 배너 슬롯 (페이지 하단 · 2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
+  coupangBanner: {
+    enabled: true,
+    badge: '쿠팡 파트너스',
+    title: '면접 앞두고 있다면 · 실전 면접 가이드',
+    description: '면접바이블 2.0 (면접왕 이형) — 면접 질문과 답변 전략을 담은 인터뷰 실전 가이드',
+    imageUrl: '',
+    ctaLabel: '쿠팡에서 보기',
+    url: 'https://link.coupang.com/a/jCZA0s7yCq',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };

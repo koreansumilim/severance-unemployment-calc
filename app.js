@@ -639,10 +639,36 @@
     slot.setAttribute('data-slot-state', 'active');
   }
 
+  function renderCoupangMidSlot(cfg) {
+    var slot = $('#coupang-mid-slot');
+    if (!slot) return;
+    var c = (cfg && cfg.coupangMidBanner) || {};
+    if (!c.enabled || !c.url) {
+      slot.hidden = true;
+      slot.setAttribute('data-slot-state', 'disabled');
+      slot.innerHTML = '';
+      return;
+    }
+    var disclosure = c.disclosure || POLICY.standardDisclosure;
+    slot.innerHTML =
+      '<div class="promo-card promo-mid promo-coupang-mid" id="coupang-mid-card" aria-label="추천">' +
+        '<div class="promo-body">' +
+          '<span class="promo-badge">' + escapeHtml(c.badge || '쿠팡 파트너스') + '</span>' +
+          '<h3 class="promo-title">' + escapeHtml(c.title || '') + '</h3>' +
+          (c.description ? '<p class="promo-desc">' + escapeHtml(c.description) + '</p>' : '') +
+          '<p class="promo-disclosure" id="coupang-mid-disclosure">' + escapeHtml(disclosure) + '</p>' +
+        '</div>' +
+        '<a class="btn promo-cta" id="coupang-mid-cta" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener sponsored">' + escapeHtml(c.ctaLabel || '쿠팡에서 보기') + '</a>' +
+      '</div>';
+    slot.hidden = false;
+    slot.setAttribute('data-slot-state', 'active');
+  }
+
   function renderSlots() {
     var cfg = window.SEVERANCE_CALC_CONFIG || {};
     renderAiFinderSlot(cfg);
     renderCoupangSlot(cfg);
+    renderCoupangMidSlot(cfg);
   }
 
   /* ------------------------------------------------------------------ *

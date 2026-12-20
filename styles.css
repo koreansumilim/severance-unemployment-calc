@@ -781,6 +781,57 @@ button, input, select { font-family: inherit; }
   color: #7A5D28;
 }
 
+/* ---------- 중간 쿠팡 추천 카드 (계산 결과 바로 아래 · 은은한 앰버) ---------- */
+.coupang-mid-slot { padding: 0 22px 22px; }
+.coupang-mid-slot[hidden] { display: none; }
+.promo-mid {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--amber-border);
+  background: linear-gradient(120deg, #FFFCF4 0%, #FFF8EA 100%);
+  box-shadow: none;
+}
+.promo-mid .promo-badge {
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  font-size: 11px;
+  background: #FFFFFF;
+  color: var(--amber-strong);
+  border: 1px solid var(--amber-border);
+}
+.promo-mid .promo-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  letter-spacing: -.3px;
+}
+.promo-mid .promo-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.promo-mid .promo-disclosure {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7A5D28;
+}
+.promo-mid .promo-cta {
+  flex: none;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  border-radius: 11px;
+  background: #FFFFFF;
+  color: var(--amber-strong);
+  border: 1px solid var(--amber-border);
+  font-weight: 800;
+}
+.promo-mid .promo-cta:hover { background: var(--amber-soft); }
+
 /* ============================== GUIDE ============================== */
 .guide-section { padding: 52px 0; background: linear-gradient(180deg, #FBF7EF 0%, #F7F1E7 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .guide-grid {
