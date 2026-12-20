@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koreansumilim.github.io/severance-unemployment-calc/sitemap.xml

@@ -1,0 +1,1008 @@
+{
+  "checked_at": "2026-12-20T13:22:26+09:00",
+  "finished_at": "2026-12-20T13:22:36+09:00",
+  "target": "https://koreansumilim.github.io/severance-unemployment-calc/",
+  "total": 157,
+  "passed": 157,
+  "failed": 0,
+  "results": [
+    {
+      "id": "static.serves",
+      "name": "로컬 HTTP 서버가 index.html 서빙",
+      "ok": true,
+      "detail": "http://127.0.0.1:50311/"
+    },
+    {
+      "id": "static.lang",
+      "name": "html lang=ko · UTF-8",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "static.no_external_assets",
+      "name": "외부 CDN·폰트·스크립트 없음 (로컬 config.js·app.js·styles.css만 사용)",
+      "ok": true,
+      "detail": "script src=['config.js', 'app.js']"
+    },
+    {
+      "id": "static.robots",
+      "name": "robots.txt: 크롤링 허용 + Sitemap 절대 URL",
+      "ok": true,
+      "detail": "User-agent: * | Allow: / |  | Sitemap: https://koreansumilim.github.io/severance-unemployment-calc/sitemap.xml"
+    },
+    {
+      "id": "static.sitemap",
+      "name": "sitemap.xml: 배포 URL·lastmod 2026-12-20 포함",
+      "ok": true,
+      "detail": "sitemap loc/url 일치"
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll 파일 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "config.siteUrl",
+      "name": "config.js siteUrl = 배포 주소",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/severance-unemployment-calc/"
+    },
+    {
+      "id": "config.aiFinder_active",
+      "name": "config.js aiFinderBanner 활성(true) · 배지·제목·설명·CTA·URL·rel=noopener",
+      "ok": true,
+      "detail": "aiFinderBanner → ai-income-finder"
+    },
+    {
+      "id": "config.coupang_default_off",
+      "name": "config.js coupangBanner 기본 enabled:false + 공식 대가성 문구 포함",
+      "ok": true,
+      "detail": "coupangBanner 기본 숨김 · 공식 문구 1건"
+    },
+    {
+      "id": "config.coupang_rel_sponsored",
+      "name": "app.js 쿠팡 배너: target=_blank · rel=\"noopener sponsored\" + disclosure 렌더링",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "config.aiFinder_target",
+      "name": "app.js AI 진단기 배너: target=_blank + rel=noopener 렌더링 · 같은 창 이동 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "design.pill_tabs",
+      "name": "상단 3개 필(pill) 탭: .tabs-wrap > .tabs(role=tablist) 이 calc-card 바깥 상단에 배치",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "design.card20",
+      "name": "중앙 집중형 둥근 카드: .calc-shell(max-width 980px) · .calc-card border-radius 20px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "design.pastel",
+      "name": "파스텔 멀티컬러 토큰: 크림 바탕 + 피치·버터·라벤더·스카이 변수",
+      "ok": true,
+      "detail": "peach/butter/lavender/sky pastel"
+    },
+    {
+      "id": "design.tab_gradient_badge",
+      "name": "부드러운 파스텔 그라데이션 헤더 배지(.section-eyebrow·.result-eyebrow)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.title",
+      "name": "title: 2027 실업급여·퇴직금 계산기 + 구직급여·퇴직금·연차수당 모의계산",
+      "ok": true,
+      "detail": "2027 실업급여·퇴직금 계산기 | 구직급여·퇴직금·연차수당 모의계산"
+    },
+    {
+      "id": "seo.description",
+      "name": "meta description: 2027 최저임금 10,700원·하한액·소정급여일수·퇴직금·연차수당 포함",
+      "ok": true,
+      "detail": "2027년 최저임금 10,700원 기준 실업급여(구직급여) 하한액·상한액·소정급여일수 120~270일과 퇴직금, 미사용 연차수당, 퇴직소득세까지 1분 만에 모의계산하세요. 고용24"
+    },
+    {
+      "id": "seo.keywords_robots",
+      "name": "keywords·author·robots(index, follow)·viewport",
+      "ok": true,
+      "detail": "index, follow"
+    },
+    {
+      "id": "seo.canonical_og_url",
+      "name": "canonical·og:url = 배포 주소",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/severance-unemployment-calc/"
+    },
+    {
+      "id": "seo.og",
+      "name": "og:type/site_name/locale/title/description/image(1200x630)·twitter summary_large_image",
+      "ok": true,
+      "detail": "https://koreansumilim.github.io/severance-unemployment-calc/previews/og.png"
+    },
+    {
+      "id": "seo.faq_jsonld",
+      "name": "JSON-LD FAQPage 11문항 · Question/Answer 형식 유효",
+      "ok": true,
+      "detail": "11문항"
+    },
+    {
+      "id": "seo.faq_visible_match",
+      "name": "화면 FAQ details 11개 · 질문 텍스트가 JSON-LD와 순서까지 일치 · 답변 30자 이상",
+      "ok": true,
+      "detail": "details=11 lens=[178, 247, 124, 156]"
+    },
+    {
+      "id": "seo.webapp_jsonld",
+      "name": "JSON-LD WebApplication (무료·FinanceApplication·배포 URL)",
+      "ok": true,
+      "detail": "{'name': '2027 실업급여·퇴직금·연차수당 모의계산기', 'url': 'https://koreansumilim.github.io/severance-unemployment-calc/', 'cat': 'FinanceApplica"
+    },
+    {
+      "id": "seo.h1",
+      "name": "h1 1개 · 2027 실업급여·퇴직금·연차수당 메시지",
+      "ok": true,
+      "detail": "2027 실업급여·퇴직금, 내가 받을 돈 한 번에 계산"
+    },
+    {
+      "id": "content.disclaimer",
+      "name": "면책 문구: 참고용 모의계산 · 법적 효력 없음 · 고용24/고용노동부 확인 안내",
+      "ok": true,
+      "detail": "본 계산기는 고용노동부·고용24가 공개한 2026~2027년 기준을 바탕으로 한 참고용 모의계산이며, 법적 효력이 없습니다. 실제 지급액은 평균"
+    },
+    {
+      "id": "content.official_links",
+      "name": "공식 링크: 고용24 실업급여 모의계산 · 고용노동부 퇴직금 계산기 · 고용24 · 최저임금위원회 · 국가법령정보센터 · 국세청",
+      "ok": true,
+      "detail": "6개 링크"
+    },
+    {
+      "id": "content.source_list",
+      "name": "기준·출처 8건 이상 · 2027 최저임금 고시 제2026-60호·고용보험법 제46조·시행령 제68조·소득세법 제48조 포함",
+      "ok": true,
+      "detail": "8건"
+    },
+    {
+      "id": "content.guide",
+      "name": "2027 기준 가이드: 하한 68,480원·현행 상한 68,100원·개정안 70,568원(공포 전)·소정급여일수 표(120~270일)·퇴직금 공식·연차 209시간",
+      "ok": true,
+      "detail": "guide 텍스트 확인"
+    },
+    {
+      "id": "content.footer",
+      "name": "푸터: 기준 확인일 2026. 12. 20. · 정부·공공기관 무관 참고용 안내",
+      "ok": true,
+      "detail": "퇴직정산 계산기 무료 참고용 모의계산 · 정부·공공기관과 무관한 개인 운영 도구입니다. · 기준 확인일 2026. 12. 20. · 문의: 고용"
+    },
+    {
+      "id": "design.dom.pill_tabs",
+      "name": "탭 3개가 .tabs-wrap 안(카드 바깥 상단)에 있고 .calc-card 안에는 없음",
+      "ok": true,
+      "detail": "wrap=3 inCard=0"
+    },
+    {
+      "id": "design.dom.radii",
+      "name": "필 탭 border-radius 999px · 카드 border-radius 20px",
+      "ok": true,
+      "detail": "tab=999px card=20px"
+    },
+    {
+      "id": "design.dom.active_gradient",
+      "name": "활성 탭 파스텔 그라데이션 헤더 배지 스타일(linear-gradient)",
+      "ok": true,
+      "detail": "linear-gradient(120deg, rgb(255, 237, 227) 0%, rgb(255, 246, 220) 52%, rgb(240, 236, 255) "
+    },
+    {
+      "id": "design.dom.pastel_vars",
+      "name": "파스텔 토큰 적용값: 피치 #FFEDE3 · 버터 #FFF6DC · 라벤더 #F0ECFF · 스카이 #E9F4FF · 크림 #FCFAF5 · 딥슬레이트 #232C3D",
+      "ok": true,
+      "detail": "['#FFEDE3', '#FFF6DC', '#F0ECFF', '#E9F4FF', '#FCFAF5', '#232C3D']"
+    },
+    {
+      "id": "slots.ai_active",
+      "name": "기본 상태: AI 부수익 진단기 배너 노출 — 배지·제목·설명·안내·CTA·href·target=_blank·rel=noopener",
+      "ok": true,
+      "detail": "퇴사·이직 준비 중이라면 / 1분 무료 진단 해보기 → https://koreansumilim.github.io/ai-income-finder/"
+    },
+    {
+      "id": "slots.coupang_default_hidden",
+      "name": "기본 상태: 쿠팡 배너 슬롯 숨김(data-slot-state=disabled, hidden, 카드 미생성)",
+      "ok": true,
+      "detail": "disabled"
+    },
+    {
+      "id": "slots.below_result",
+      "name": "배너 스택이 계산 카드 아래에 위치 · 순서 [ai-finder-slot, coupang-banner-slot]",
+      "ok": true,
+      "detail": "calcBottom=2101 aiTop=2123 order=['ai-finder-slot', 'coupang-banner-slot']"
+    },
+    {
+      "id": "tabs.initial",
+      "name": "초기 탭: 실업급여 선택 · panel-unemployment만 노출",
+      "ok": true,
+      "detail": "{'selected': ['true', 'false', 'false'], 'visible': ['panel-unemployment']}"
+    },
+    {
+      "id": "tabs.click_severance",
+      "name": "퇴직금 탭 클릭 → panel-severance 노출 · aria-selected 갱신",
+      "ok": true,
+      "detail": "{'selected': ['false', 'true', 'false'], 'visible': ['panel-severance'], 'activeId': 'tab-severance'}"
+    },
+    {
+      "id": "tabs.keyboard_arrow",
+      "name": "키보드 ArrowRight → 연차수당 탭 활성·포커스 이동",
+      "ok": true,
+      "detail": "{'sel': 'tab-leave', 'visible': ['panel-leave']}"
+    },
+    {
+      "id": "tabs.keyboard_home",
+      "name": "키보드 Home → 실업급여 탭 활성",
+      "ok": true,
+      "detail": "{'sel': 'tab-unemployment', 'visible': ['panel-unemployment']}"
+    },
+    {
+      "id": "dom.un.initial",
+      "name": "실업급여 기본값(2027·35세·3년·8시간·350만·91일): 1일 68,480원 × 180일 = 12,326,400원 · 하한액 적용",
+      "ok": true,
+      "detail": "12,326,400원 / 하한액 적용 / 180일 (3년 이상 5년 미만, 50세 미만 기준)"
+    },
+    {
+      "id": "dom.un.notices",
+      "name": "실업급여 안내: 2027 이직자·제46조 제2항 하한 우선·개정안 70,568원 공포 전·180일 요건·대기 7일·12개월",
+      "ok": true,
+      "detail": "4건"
+    },
+    {
+      "id": "dom.un.age52_10y",
+      "name": "만 52세·10년 → 50세 이상 270일 · 68,480 × 270 = 18,489,600원",
+      "ok": true,
+      "detail": "18,489,600원 / 270일 (10년 이상, 50세 이상 기준)"
+    },
+    {
+      "id": "dom.un.year2026",
+      "name": "이직 연도 2026 → 2026 최저임금 10,320원 기준 · 하한 66,048원 · 상한 적용 68,100 × 180 = 12,258,000원",
+      "ok": true,
+      "detail": "12,258,000원 / 상한액 적용"
+    },
+    {
+      "id": "dom.un.hours6_wage200",
+      "name": "2026·6시간·월 200만 → 60% 39,560 < 하한 49,536 → 49,536 × 180 = 8,916,480원",
+      "ok": true,
+      "detail": "8,916,480원 / 49,536원"
+    },
+    {
+      "id": "dom.un.rate_case",
+      "name": "2027·7시간·월 310만 → 평균임금 60% 61,318원 적용(하한 59,920 초과) × 180일 = 11,037,240원",
+      "ok": true,
+      "detail": "11,037,240원 / 평균임금 60% 적용 / 61,318원"
+    },
+    {
+      "id": "dom.un.reset",
+      "name": "초기화 → 2027년·35세·3년·8시간·3,500,000·91일 기본값 복원 · 총액 12,326,400원",
+      "ok": true,
+      "detail": "{'year': '2027', 'age': '35', 'years': '3', 'hours': '8', 'wage': '3,500,000', 'days': '91'}"
+    },
+    {
+      "id": "dom.un.copy",
+      "name": "결과 복사 → 토스트 + 클립보드에 총액·1일 구직급여·소정급여일수·기준·URL 포함",
+      "ok": true,
+      "detail": "[2027 실업급여 모의계산] / · 예상 총 수급액: 12,326,400원 / · 1일 구직급여: 68,480원 (하한액 적용) / · 소정급여일수: 180일 (3년 이상 5년 미만, 50세 미만 기준) / · 기준: 2027년 최저임금 10,700원 · 하한 68,480원 · 현행 "
+    },
+    {
+      "id": "dom.sev.initial",
+      "name": "퇴직금 기본값(2022-01-01~2026-12-20·350만·91일): 1,815일 · 1일 평균임금 115,384원 · 세전 17,212,855원 · 지급 대상",
+      "ok": true,
+      "detail": "17,212,855원 / ['1,815일', '115,384원', '5년']"
+    },
+    {
+      "id": "dom.sev.tax_initial",
+      "name": "퇴직소득세 간이 추정(근속 5년): 공제 500만 · 환산급여 29,310,852원 · 과표 8,524,340원 · 6% · 퇴직소득세 213,108 + 지방 21,310 → 세후 16,978,437원",
+      "ok": true,
+      "detail": "213,108원 + 21,310원 → 16,978,437원"
+    },
+    {
+      "id": "dom.sev.notices",
+      "name": "퇴직금 안내: 14일 이내 지급 · 5인 미만 적용 · 통상임금 기준 · 간이 추정",
+      "ok": true,
+      "detail": "3건"
+    },
+    {
+      "id": "dom.sev.under1y",
+      "name": "1년 미만(2024-01-01~2024-06-30 = 182일) → 지급 대상 아님 배지 + 경고 안내",
+      "ok": true,
+      "detail": "지급 대상 아님 / 1,726,027원"
+    },
+    {
+      "id": "dom.sev.weekly15_off",
+      "name": "주 15시간 미만 체크 해제 → 지급 대상 아님 + 경고 안내",
+      "ok": true,
+      "detail": "지급 대상 아님"
+    },
+    {
+      "id": "dom.sev.invalid_range",
+      "name": "퇴사일 < 입사일 → data-won=0 · '퇴사일이 입사일보다 빨라요' 오류 안내",
+      "ok": true,
+      "detail": "{'won': '0', 'badge': '날짜 확인 필요', 'notices': ['퇴사일이 입사일보다 빨라요. 날짜를 다시 확인해 주세요.']}"
+    },
+    {
+      "id": "dom.sev.big",
+      "name": "고임금·장기근속(2020-03-01~2026-12-20·800만·92일) → Python 대조 일치 · 근속연수 7년",
+      "ok": true,
+      "detail": "53,303,156원 / 7년 / 세금 1,669,213원+166,921원"
+    },
+    {
+      "id": "dom.sev.copy",
+      "name": "퇴직금 결과 복사 → 제목·세전 퇴직금·세금·세후 실수령액·URL",
+      "ok": true,
+      "detail": "[2027 퇴직금 모의계산] / · 예상 퇴직금(세전): 53,303,156원 / · 1일 평균임금: 260,869원 · 재직일수 2,486일 · 근속 7년 / · 퇴직소득세: 1,669,213원 · 지방소득세: 166,921원 / · 예상 세후 실수"
+    },
+    {
+      "id": "dom.sev.reset",
+      "name": "퇴직금 초기화 → 기본값(17,212,855원) 복원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.lv.initial",
+      "name": "연차수당 기본값(월 300만·5일·근속 3년): 통상시급 14,354원 · 1일 114,832원 · 5일 = 574,160원",
+      "ok": true,
+      "detail": "574,160원 / ['14,354원', '114,832원', '5일']"
+    },
+    {
+      "id": "dom.lv.entitlement",
+      "name": "근속 3년 → 참고 발생 연차 16일 안내",
+      "ok": true,
+      "detail": "근속 3년차 참고 발생 연차: 16일 (1년간 80% 이상 출근 기준, 3년 이상은 2년마다 1일 가산·최대"
+    },
+    {
+      "id": "dom.lv.minimum_wage_case",
+      "name": "월 2,236,300원(2027 최저임금 월 환산)·11일 → 85,600 × 11 = 941,600원",
+      "ok": true,
+      "detail": "941,600원 / 10,700원"
+    },
+    {
+      "id": "dom.lv.under1",
+      "name": "근속 0년 입력 → 1년 미만 안내(1개월 개근 시 1일·최대 11일)",
+      "ok": true,
+      "detail": "근속 1년 미만: 1개월 개근할 때마다 1일 발생 (최대 11일)"
+    },
+    {
+      "id": "dom.lv.cap25",
+      "name": "근속 21년 → 발생 연차 25일(상한)",
+      "ok": true,
+      "detail": "근속 21년차 참고 발생 연차: 25일 (1년간 80% 이상 출근 기준, 3년 이상은 2년마다 1일 가산·최대 25일)"
+    },
+    {
+      "id": "dom.lv.low_wage_warn",
+      "name": "월 통상임금 180만(< 2,236,300원) → 최저임금 경고 표시 + 계산은 계속",
+      "ok": true,
+      "detail": "월 통상임금이 2027년 최저임금 월 환산액(209시간 기준 2,236,300원)보다 낮습니다. 최저임금 이상인지 확인해 보세요."
+    },
+    {
+      "id": "dom.lv.copy_reset",
+      "name": "연차수당 초기화(574,160원 복원) · 결과 복사 → 1일 통상임금·미사용 일수·URL",
+      "ok": true,
+      "detail": "[2027 연차수당 모의계산] / · 예상 연차수당(세전): 574,160원 / · 1일 통상임금: 114,832원 (통상시급 14,354원 × 8시간) / · 미사용 연차: 5일 / · 참고용 모의계산 · https://koreansumilim.gi"
+    },
+    {
+      "id": "layout.desktop.unemployment",
+      "name": "데스크톱 1280 · unemployment: 가로 스크롤 0 (scrollWidth 1280 ≤ 1280) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "layout.desktop.severance",
+      "name": "데스크톱 1280 · severance: 가로 스크롤 0 (scrollWidth 1280 ≤ 1280) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "layout.desktop.leave",
+      "name": "데스크톱 1280 · leave: 가로 스크롤 0 (scrollWidth 1280 ≤ 1280) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "slots.coupang_active",
+      "name": "coupangBanner enabled:true 시 노출 — 공식 대가성 문구·단축 링크·target=_blank·rel=noopener sponsored",
+      "ok": true,
+      "detail": "active / rel=noopener sponsored / 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를"
+    },
+    {
+      "id": "slots.stacked",
+      "name": "AI 진단기 배너가 쿠팡 배너 위에 세로 스택(겹침 없음) · 같은 폭 · DOM 순서 AI → 쿠팡",
+      "ok": true,
+      "detail": "gap=18px · aiTop=2123 cpTop=2319"
+    },
+    {
+      "id": "slots.coupang_overflow_1280",
+      "name": "쿠팡 배너 활성 상태 데스크톱 1280 가로 스크롤 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "layout.mobile.unemployment",
+      "name": "모바일 390 · unemployment: 가로 스크롤 0 (scrollWidth 390 ≤ 390) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "layout.mobile.severance",
+      "name": "모바일 390 · severance: 가로 스크롤 0 (scrollWidth 390 ≤ 390) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "layout.mobile.leave",
+      "name": "모바일 390 · leave: 가로 스크롤 0 (scrollWidth 390 ≤ 390) · 넘침 요소 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "mobile.calc",
+      "name": "모바일 390에서 실업급여 입력 → 270일 · 18,489,600원 갱신",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "mobile.tabs_fit",
+      "name": "모바일 390: 필 탭 3개가 한 줄에 들어오고(각 폭 > 90px) 화면 밖으로 나가지 않음",
+      "ok": true,
+      "detail": "[(113, '실업급여'), (113, '퇴직금'), (113, '연차수당')]"
+    },
+    {
+      "id": "mobile.card_centered",
+      "name": "모바일 390: 둥근 카드(20px)가 좌우 여백을 두고 화면 안에 들어옴 · 배너는 카드 아래",
+      "ok": true,
+      "detail": "card l=16 r=374 radius=20px"
+    },
+    {
+      "id": "layout.mobile.coupang_active",
+      "name": "모바일 390 · 쿠팡 배너 활성: 노출 · 가로 스크롤 0 · 넘침 0",
+      "ok": true,
+      "detail": "{'cp': 'active', 'cpCard': True} offenders=[]"
+    },
+    {
+      "id": "console.errors_zero",
+      "name": "콘솔 에러 0건 (데스크톱·모바일·쿠팡 활성 컨텍스트 전부)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "page.errors_zero",
+      "name": "페이지 에러(미처리 예외) 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "network.external_zero",
+      "name": "외부 네트워크 요청 0건 (CDN·폰트·추적 없음)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "network.failed_zero",
+      "name": "실패한 요청 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "pure.api",
+      "name": "window.SeveranceCalcAPI 공개 API 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "policy.values",
+      "name": "POLICY 기준값: 2027 최저임금 10,700 · 상한 기초일액 113,500 · 상한액 68,100 · 2026 최저임금 10,320",
+      "ok": true,
+      "detail": "{\"standardDate\": \"2026-12-20\", \"minWage\": {\"2026\": 10320, \"2027\": 10700}, \"minWageMonthly\": {\"2026\": 2156880, \"2027\": 2236300}, \"baseDailyCap\": 113500, \"capDaily\": 68100, \"pendingCapDaily2027\": 70568, \"monthlyHours209\": "
+    },
+    {
+      "id": "pure.un.01",
+      "name": "2027·35세·3년·8시간·350만 → 하한 68,480원 × 180일 = 12,326,400원",
+      "ok": true,
+      "detail": "daily=68480 days=180 total=12326400 reason=floor"
+    },
+    {
+      "id": "pure.un.02",
+      "name": "2027·52세·10년·8시간 → 270일 = 18,489,600원",
+      "ok": true,
+      "detail": "daily=68480 days=270 total=18489600 reason=floor"
+    },
+    {
+      "id": "pure.un.03",
+      "name": "2027·35세·10년·8시간 → 240일 = 16,435,200원",
+      "ok": true,
+      "detail": "daily=68480 days=240 total=16435200 reason=floor"
+    },
+    {
+      "id": "pure.un.04",
+      "name": "2027·35세·4시간·350만 → 하한 34,240 < 상한 68,100 → 상한 68,100 × 180일",
+      "ok": true,
+      "detail": "daily=68100 days=180 total=12258000 reason=cap"
+    },
+    {
+      "id": "pure.un.05",
+      "name": "2027·35세·7시간·200만 → 하한 59,920 × 180일",
+      "ok": true,
+      "detail": "daily=59920 days=180 total=10785600 reason=floor"
+    },
+    {
+      "id": "pure.un.06",
+      "name": "2027·35세·6시간·200만 → 하한 51,360 × 180일",
+      "ok": true,
+      "detail": "daily=51360 days=180 total=9244800 reason=floor"
+    },
+    {
+      "id": "pure.un.07",
+      "name": "2027·35세·7시간·310만 → 60% 61,318 (하한 59,920 초과, 상한 이하)",
+      "ok": true,
+      "detail": "daily=61318 days=180 total=11037240 reason=rate"
+    },
+    {
+      "id": "pure.un.08",
+      "name": "2027·35세·3년·임금 0원 → 하한 68,480 × 180일",
+      "ok": true,
+      "detail": "daily=68480 days=180 total=12326400 reason=floor"
+    },
+    {
+      "id": "pure.un.09",
+      "name": "2027·50세 정확히·1년 → 180일",
+      "ok": true,
+      "detail": "daily=68480 days=180 total=12326400 reason=floor"
+    },
+    {
+      "id": "pure.un.10",
+      "name": "2027·49세·11개월 → 1년 미만 120일 = 8,217,600원",
+      "ok": true,
+      "detail": "daily=68480 days=120 total=8217600 reason=floor"
+    },
+    {
+      "id": "pure.un.11",
+      "name": "2027·49세·12개월 → 1~3년 150일",
+      "ok": true,
+      "detail": "daily=68480 days=150 total=10272000 reason=floor"
+    },
+    {
+      "id": "pure.un.12",
+      "name": "2027·35세·장애인·1년 → 50세 이상 기준 180일",
+      "ok": true,
+      "detail": "daily=68480 days=180 total=12326400 reason=floor"
+    },
+    {
+      "id": "pure.un.13",
+      "name": "2027·35세·7년6개월 → 5~10년 210일 = 14,380,800원",
+      "ok": true,
+      "detail": "daily=68480 days=210 total=14380800 reason=floor"
+    },
+    {
+      "id": "pure.un.14",
+      "name": "2027·35세·3년·8시간·3개월 92일 → 기초일액 상한 적용 68,480 × 180일",
+      "ok": true,
+      "detail": "daily=68480 days=180 total=12326400 reason=floor"
+    },
+    {
+      "id": "pure.un.15",
+      "name": "2026·35세·3년·8시간·350만 → 상한 68,100 × 180일 = 12,258,000원",
+      "ok": true,
+      "detail": "daily=68100 days=180 total=12258000 reason=cap"
+    },
+    {
+      "id": "pure.un.16",
+      "name": "2026·35세·3년·8시간·250만 → 하한 66,048 × 180일 = 11,888,640원",
+      "ok": true,
+      "detail": "daily=66048 days=180 total=11888640 reason=floor"
+    },
+    {
+      "id": "pure.un.17",
+      "name": "2026·35세·3년·8시간·335만 → 60% 66,263 (하한 66,048 초과, 상한 이하)",
+      "ok": true,
+      "detail": "daily=66263 days=180 total=11927340 reason=rate"
+    },
+    {
+      "id": "pure.un.18",
+      "name": "2026·35세·3년·6시간·265만 → 60% 52,417 × 180일",
+      "ok": true,
+      "detail": "daily=52417 days=180 total=9435060 reason=rate"
+    },
+    {
+      "id": "pure.un.19",
+      "name": "2026·35세·3년·5시간·350만 → 상한 68,100 × 180일",
+      "ok": true,
+      "detail": "daily=68100 days=180 total=12258000 reason=cap"
+    },
+    {
+      "id": "pure.un.20",
+      "name": "2026·50세·10년·7시간·170만 → 하한 57,792 × 270일 = 15,603,840원",
+      "ok": true,
+      "detail": "daily=57792 days=270 total=15603840 reason=floor"
+    },
+    {
+      "id": "known.2027.floor68480",
+      "name": "2027년 8시간 하한액 = 68,480원 (10,700 × 8 × 80%)",
+      "ok": true,
+      "detail": "68480"
+    },
+    {
+      "id": "known.2027.270days",
+      "name": "2027년 50세 이상 10년 → 270일 × 68,480 = 18,489,600원",
+      "ok": true,
+      "detail": "기본 3년: 180일"
+    },
+    {
+      "id": "known.2027.270",
+      "name": "50세 이상·10년 = 270일, 총액 18,489,600원",
+      "ok": true,
+      "detail": "270일 / 18489600원"
+    },
+    {
+      "id": "known.2026.floor66048",
+      "name": "2026년 8시간 하한액 = 66,048원 (10,320 × 8 × 80%)",
+      "ok": true,
+      "detail": "floor=66048 daily=68100"
+    },
+    {
+      "id": "known.2027.notices",
+      "name": "2027 안내: 하한·상한 역전(제46조 제2항)·개정안 70,568원 입법예고(공포 전) 안내 포함",
+      "ok": true,
+      "detail": "2027년 1월 1일 이후 이직자 기준입니다. 2027년 최저임금 시간급 10,700원으로 하루 8시간 하한액은 68,480원입니다. 현행 시행령 상한액 68,100원보다 하한액 68,480원이 380원 높아, 고용보험법 제46조 제2항에 따라 8시간 근로자는 하한액 68,480원이 적용됩니다. 상한액을 하한액의 103%"
+    },
+    {
+      "id": "known.refund.table2",
+      "name": "소정급여일수 표 경계 10케이스 일치",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "pure.tax.01",
+      "name": "5,000만원·10년 → 국세청 예시: 퇴직소득세 680,000 + 지방 68,000 = 748,000원",
+      "ok": true,
+      "detail": "income=680000 local=68000 total=748000 net=49252000"
+    },
+    {
+      "id": "pure.tax.02",
+      "name": "1억원·20년 → 국세청 예시: 1,120,000 + 112,000 = 1,232,000원",
+      "ok": true,
+      "detail": "income=1120000 local=112000 total=1232000 net=98768000"
+    },
+    {
+      "id": "pure.tax.03",
+      "name": "3,000만원·5년 → 775,000 + 77,500 = 852,500원",
+      "ok": true,
+      "detail": "income=775000 local=77500 total=852500 net=29147500"
+    },
+    {
+      "id": "pure.tax.04",
+      "name": "2,000만원·5년 → 280,000 + 28,000 = 308,000원",
+      "ok": true,
+      "detail": "income=280000 local=28000 total=308000 net=19692000"
+    },
+    {
+      "id": "pure.tax.05",
+      "name": "2,000만원·10년 → 환산급여 600만 전액 공제 → 0원",
+      "ok": true,
+      "detail": "income=0 local=0 total=0 net=20000000"
+    },
+    {
+      "id": "pure.tax.06",
+      "name": "1억원·15년 → 2,175,000 + 217,500 = 2,392,500원",
+      "ok": true,
+      "detail": "income=2175000 local=217500 total=2392500 net=97607500"
+    },
+    {
+      "id": "pure.tax.07",
+      "name": "3억원·30년 → 9,862,500 + 986,250 = 10,848,750원",
+      "ok": true,
+      "detail": "income=9862500 local=986250 total=10848750 net=289151250"
+    },
+    {
+      "id": "pure.tax.08",
+      "name": "0원·5년 → 0원",
+      "ok": true,
+      "detail": "income=0 local=0 total=0 net=0"
+    },
+    {
+      "id": "pure.tax.09",
+      "name": "5,000만원·3년 → 근속연수공제 300만 (5년 이하 구간)",
+      "ok": true,
+      "detail": "income=3762000 local=376200 total=4138200 net=45861800"
+    },
+    {
+      "id": "pure.tax.10",
+      "name": "7,000만원·12년 → 10~20년 구간 공제 2,000만원",
+      "ok": true,
+      "detail": "income=1260000 local=126000 total=1386000 net=68614000"
+    },
+    {
+      "id": "pure.tax.11",
+      "name": "5억원·25년 → 20년 초과 구간 테스트",
+      "ok": true,
+      "detail": "income=41318750 local=4131875 total=45450625 net=454549375"
+    },
+    {
+      "id": "pure.tax.12",
+      "name": "8,000만원·7년 → 5~10년 구간 공제 900만원",
+      "ok": true,
+      "detail": "income=3674000 local=367400 total=4041400 net=75958600"
+    },
+    {
+      "id": "known.tax.nts",
+      "name": "국세청 예시(1억·20년) 과세표준 1,120만·퇴직소득세 112만·지방세 11.2만 일치",
+      "ok": true,
+      "detail": "680000"
+    },
+    {
+      "id": "pure.sev.01",
+      "name": "기본값: 2022-01-01~2026-12-20 · 350만·91일",
+      "ok": true,
+      "detail": "workDays=1815 severance=17212855 eligible=True taxYears=5"
+    },
+    {
+      "id": "pure.sev.02",
+      "name": "1년 미만: 2024-01-01~2024-06-30 → 지급 대상 아님",
+      "ok": true,
+      "detail": "workDays=182 severance=1479452 eligible=False taxYears=1"
+    },
+    {
+      "id": "pure.sev.03",
+      "name": "정확히 1년: 2025-01-01~2025-12-31 → 대상",
+      "ok": true,
+      "detail": "workDays=365 severance=2967032 eligible=True taxYears=1"
+    },
+    {
+      "id": "pure.sev.04",
+      "name": "하루 모자람: 2025-01-01~2025-12-30 (364일) → 대상 아님",
+      "ok": true,
+      "detail": "workDays=364 severance=2958904 eligible=False taxYears=1"
+    },
+    {
+      "id": "pure.sev.05",
+      "name": "주 15시간 미만 → 대상 아님",
+      "ok": true,
+      "detail": "workDays=1815 severance=17212855 eligible=False taxYears=5"
+    },
+    {
+      "id": "pure.sev.06",
+      "name": "고임금 800만·2020-03-01~2026-12-20",
+      "ok": true,
+      "detail": "workDays=2486 severance=53303156 eligible=True taxYears=7"
+    },
+    {
+      "id": "pure.sev.07",
+      "name": "장기근속: 2005-01-01~2026-12-20 · 500만 → 20년 초과",
+      "ok": true,
+      "detail": "workDays=8024 severance=109917808 eligible=True taxYears=22"
+    },
+    {
+      "id": "pure.sev.08",
+      "name": "10년 1일: 2016-01-01~2026-01-02 → 세법상 근속연수 11년",
+      "ok": true,
+      "detail": "workDays=3655 severance=44566460 eligible=True taxYears=11"
+    },
+    {
+      "id": "pure.sev.09",
+      "name": "정확히 10년: 2016-01-01~2026-01-01 → 세법상 근속연수 10년",
+      "ok": true,
+      "detail": "workDays=3654 severance=44554267 eligible=True taxYears=10"
+    },
+    {
+      "id": "pure.sev.10",
+      "name": "퇴사일이 입사일보다 빠름 → 오류",
+      "ok": true,
+      "detail": "ok=False error=퇴사일이 입사일보다 빨라요. 날짜를 다시 확인해 주세요."
+    },
+    {
+      "id": "pure.sev.11",
+      "name": "입사일=퇴사일 → 1일 재직(대상 아님)",
+      "ok": true,
+      "detail": "workDays=1 severance=8128 eligible=False taxYears=1"
+    },
+    {
+      "id": "pure.sev.12",
+      "name": "3개월 89일: 2023-05-10~2026-12-20 · 420만",
+      "ok": true,
+      "detail": "workDays=1321 severance=15371340 eligible=True taxYears=4"
+    },
+    {
+      "id": "pure.leave.01",
+      "name": "기본값: 월 300만·5일 → 574,160원 (14,354 × 8 × 5)",
+      "ok": true,
+      "detail": "hourly=14354 daily=114832 allowance=574160 ent=16"
+    },
+    {
+      "id": "pure.leave.02",
+      "name": "월 250만·5일 → 11,961 × 8 × 5 = 478,440원",
+      "ok": true,
+      "detail": "hourly=11961 daily=95688 allowance=478440 ent=15"
+    },
+    {
+      "id": "pure.leave.03",
+      "name": "2027 최저임금 월 환산 2,236,300원·11일 → 85,600 × 11 = 941,600원",
+      "ok": true,
+      "detail": "hourly=10700 daily=85600 allowance=941600 ent=None"
+    },
+    {
+      "id": "pure.leave.04",
+      "name": "월 400만·2.5일 → 19,138 × 8 × 2.5 = 382,760원",
+      "ok": true,
+      "detail": "hourly=19138 daily=153104 allowance=382760 ent=17"
+    },
+    {
+      "id": "pure.leave.05",
+      "name": "미사용 0일 → 0원",
+      "ok": true,
+      "detail": "hourly=14354 daily=114832 allowance=0 ent=16"
+    },
+    {
+      "id": "pure.leave.06",
+      "name": "최저임금 미만 월 180만·5일 → 계산 + 경고",
+      "ok": true,
+      "detail": "hourly=8612 daily=68896 allowance=344480 ent=15"
+    },
+    {
+      "id": "pure.leave.07",
+      "name": "근속 7년 → 발생 연차 18일",
+      "ok": true,
+      "detail": "hourly=14354 daily=114832 allowance=344496 ent=18"
+    },
+    {
+      "id": "pure.leave.08",
+      "name": "근속 21년 → 발생 연차 25일(상한)",
+      "ok": true,
+      "detail": "hourly=14354 daily=114832 allowance=344496 ent=25"
+    },
+    {
+      "id": "pure.leave.09",
+      "name": "근속 25년 → 발생 연차 25일(상한 유지)",
+      "ok": true,
+      "detail": "hourly=14354 daily=114832 allowance=344496 ent=25"
+    },
+    {
+      "id": "known.leave.minwage_warn",
+      "name": "최저임금 미만 월 통상임금 입력 시 경고 문구 포함",
+      "ok": true,
+      "detail": "월 통상임금이 2027년 최저임금 월 환산액(209시간 기준 2,236,300원)보다 낮습니다. 최저임금 이상인지 확인해 보세요."
+    },
+    {
+      "id": "known.leave.under1year",
+      "name": "근속 0년 → 1년 미만 연차 안내(최대 11일)",
+      "ok": true,
+      "detail": "근속 1년 미만: 1개월 개근할 때마다 1일 발생 (최대 11일)"
+    },
+    {
+      "id": "preview.og",
+      "name": "previews/og.png 생성 (1200x630, 10KB 이상)",
+      "ok": true,
+      "detail": "207394 bytes"
+    },
+    {
+      "id": "preview.landing.png",
+      "name": "previews/landing.png 생성",
+      "ok": true,
+      "detail": "294221 bytes"
+    },
+    {
+      "id": "preview.calc.png",
+      "name": "previews/calc.png 생성",
+      "ok": true,
+      "detail": "203619 bytes"
+    },
+    {
+      "id": "preview.result.png",
+      "name": "previews/result.png 생성",
+      "ok": true,
+      "detail": "220422 bytes"
+    },
+    {
+      "id": "preview.promo.png",
+      "name": "previews/promo.png 생성",
+      "ok": true,
+      "detail": "231718 bytes"
+    },
+    {
+      "id": "preview.guide.png",
+      "name": "previews/guide.png 생성",
+      "ok": true,
+      "detail": "192851 bytes"
+    },
+    {
+      "id": "preview.severance.png",
+      "name": "previews/severance.png 생성",
+      "ok": true,
+      "detail": "186679 bytes"
+    },
+    {
+      "id": "preview.leave.png",
+      "name": "previews/leave.png 생성",
+      "ok": true,
+      "detail": "191190 bytes"
+    },
+    {
+      "id": "preview.mobile.png",
+      "name": "previews/mobile.png 생성",
+      "ok": true,
+      "detail": "187116 bytes"
+    },
+    {
+      "id": "preview.mobile_landing.png",
+      "name": "previews/mobile_landing.png 생성",
+      "ok": true,
+      "detail": "472891 bytes"
+    },
+    {
+      "id": "preview.mobile_severance.png",
+      "name": "previews/mobile_severance.png 생성",
+      "ok": true,
+      "detail": "177510 bytes"
+    },
+    {
+      "id": "preview.mobile_leave.png",
+      "name": "previews/mobile_leave.png 생성",
+      "ok": true,
+      "detail": "171894 bytes"
+    }
+  ],
+  "metrics": {
+    "desktop_1280": {
+      "unemployment": {
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "innerWidth": 1280,
+        "offenders": []
+      },
+      "severance": {
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "innerWidth": 1280,
+        "offenders": []
+      },
+      "leave": {
+        "docScrollWidth": 1280,
+        "bodyScrollWidth": 1280,
+        "innerWidth": 1280,
+        "offenders": []
+      }
+    },
+    "mobile_390": {
+      "unemployment": {
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390,
+        "offenders": []
+      },
+      "severance": {
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390,
+        "offenders": []
+      },
+      "leave": {
+        "docScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "innerWidth": 390,
+        "offenders": []
+      }
+    },
+    "screenshots": [
+      "calc.png",
+      "guide.png",
+      "landing.png",
+      "leave.png",
+      "mobile.png",
+      "mobile_landing.png",
+      "mobile_leave.png",
+      "mobile_severance.png",
+      "og.png",
+      "promo.png",
+      "result.png",
+      "severance.png"
+    ]
+  }
+}
