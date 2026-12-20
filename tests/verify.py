@@ -10,8 +10,8 @@
   1) 프로젝트 폴더를 로컬 HTTP 서버(python http.server, 임의 포트)로 띄움
   2) Playwright headless Chromium으로 아래를 검증
      - 정적/SEO 메타·OG·JSON-LD FAQPage(11문항)·WebApplication·sitemap/robots·공식 링크·면책 문구
-     - config.js 슬롯: aiFinderBanner 라이브 활성 / coupangBanner 기본 숨김 + 공식 대가성 문구
-       (쿠팡 슬롯 활성화 시 노출·스택 순서·target/rel 검증은 config.js 라우트 가로채기로 확인)
+     - config.js 슬롯: aiFinderBanner 라이브 활성 / coupangBanner 라이브 활성(1팀 전달 단축 링크)
+       + 공식 대가성 문구 (쿠팡 배너 노출·스택 순서·target/rel 검증 포함)
      - 계산 로직: Python 독립 구현으로 대조
        (2027 최저임금 10,700원·하한 68,480원·상한 68,100원, 2026 하한 66,048원,
         소정급여일수 120~270일, 퇴직금 공식, 퇴직소득세 4단계 공제·세율, 연차수당 209시간)
@@ -41,6 +41,9 @@ TODAY = "2026-12-20"
 DEPLOY_URL = "https://koreansumilim.github.io/severance-unemployment-calc/"
 AI_FINDER_URL = "https://koreansumilim.github.io/ai-income-finder/"
 OFFICIAL_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+COUPANG_URL = "https://link.coupang.com/a/jCZzBihqTY"
+COUPANG_TITLE = "성공적인 이직·면접 준비를 위한 실전 가이드"
+COUPANG_DESC = "이직 바이블 (이준희·면접왕 이형) — 퇴사 후 다음 커리어를 준비하는 필독서"
 
 # Chromium이 요구하는 시스템 라이브러리(작업 환경에 번들된 경로). 없으면 무시.
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
@@ -628,12 +631,16 @@ def main():
               and f"url: '{AI_FINDER_URL}'" in ai_block
               and "rel: 'noopener'" in ai_block,
               "aiFinderBanner → ai-income-finder")
-        check("config.coupang_default_off",
-              "config.js coupangBanner 기본 enabled:false + 공식 대가성 문구 포함",
-              bool(cp_block) and "enabled: false" in cp_block
+        check("config.coupang_active",
+              "config.js coupangBanner 라이브 활성(enabled:true) + 지정 제목·설명·단축 링크·공식 대가성 문구 포함",
+              bool(cp_block) and "enabled: true" in cp_block
+              and ("title: '" + COUPANG_TITLE + "'") in cp_block
+              and ("description: '" + COUPANG_DESC + "'") in cp_block
+              and ("url: '" + COUPANG_URL + "'") in cp_block
+              and "ctaLabel: '쿠팡에서 보기'" in cp_block
               and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cp_block
               and config_js.count("disclosure:") == 1,
-              "coupangBanner 기본 숨김 · 공식 문구 1건")
+              "coupangBanner → " + COUPANG_URL)
         check("config.coupang_rel_sponsored",
               "app.js 쿠팡 배너: target=_blank · rel=\"noopener sponsored\" + disclosure 렌더링",
               'rel="noopener sponsored"' in app_js and "coupang-disclosure" in app_js and OFFICIAL_DISCLOSURE in app_js)
@@ -734,6 +741,14 @@ def main():
                         aiRel: document.getElementById('ai-finder-cta') ? document.getElementById('ai-finder-cta').getAttribute('rel') : '',
                         aiCardExists: !!document.getElementById('ai-finder-card'),
                         cpCardExists: !!document.getElementById('coupang-card'),
+                        cpBadge: document.querySelector('#coupang-card .promo-badge') ? document.querySelector('#coupang-card .promo-badge').textContent : '',
+                        cpTitle: document.querySelector('#coupang-card .promo-title') ? document.querySelector('#coupang-card .promo-title').textContent : '',
+                        cpDesc: document.querySelector('#coupang-card .promo-desc') ? document.querySelector('#coupang-card .promo-desc').textContent : '',
+                        cpDisclosure: document.getElementById('coupang-disclosure') ? document.getElementById('coupang-disclosure').textContent : '',
+                        cpHref: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').getAttribute('href') : '',
+                        cpTarget: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').getAttribute('target') : '',
+                        cpRel: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').getAttribute('rel') : '',
+                        cpCta: document.getElementById('coupang-cta') ? document.getElementById('coupang-cta').textContent : '',
                         calcCardRadius: getComputedStyle(document.querySelector('.calc-card')).borderRadius,
                         tabRadius: getComputedStyle(document.querySelector('.tab')).borderRadius,
                         activeTabBg: getComputedStyle(document.querySelector('.tab.is-active')).backgroundImage,
@@ -836,10 +851,16 @@ def main():
                   and seo["aiHref"] == AI_FINDER_URL
                   and seo["aiTarget"] == "_blank" and "noopener" in (seo["aiRel"] or ""),
                   f"{seo['aiBadge']} / {seo['aiCta']} → {seo['aiHref']}")
-            check("slots.coupang_default_hidden",
-                  "기본 상태: 쿠팡 배너 슬롯 숨김(data-slot-state=disabled, hidden, 카드 미생성)",
-                  seo["cpState"] == "disabled" and seo["cpHidden"] and not seo["cpCardExists"],
-                  f"{seo['cpState']}")
+            check("slots.coupang_default_active",
+                  "기본 상태: 쿠팡 배너 활성 — 배지·제목·설명·공식 대가성 문구·단축 링크·target=_blank·rel=noopener sponsored",
+                  seo["cpState"] == "active" and not seo["cpHidden"] and seo["cpCardExists"]
+                  and seo["cpBadge"] == "쿠팡 파트너스"
+                  and seo["cpTitle"] == COUPANG_TITLE and seo["cpDesc"] == COUPANG_DESC
+                  and seo["cpCta"] == "쿠팡에서 보기"
+                  and seo["cpHref"] == COUPANG_URL and seo["cpTarget"] == "_blank"
+                  and "noopener" in (seo["cpRel"] or "") and "sponsored" in (seo["cpRel"] or "")
+                  and seo["cpDisclosure"] == OFFICIAL_DISCLOSURE,
+                  f"{seo['cpTitle']} · {seo['cpHref']} · {seo['cpRel']}")
             layout0 = page.evaluate(
                 """() => {
                     const calc = document.querySelector('.calc-card').getBoundingClientRect();
@@ -1207,24 +1228,11 @@ def main():
                       info["docScrollWidth"] <= info["innerWidth"] and info["bodyScrollWidth"] <= info["innerWidth"]
                       and len(info["offenders"]) == 0, str(info["offenders"])[:160])
 
-            # --- 배너 활성화 테스트 (config.js 라우트 가로채기) ---
+            # --- 배너 스택 테스트 (기본 config.js 활성 상태) ---
             ctx_cp = browser.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=1)
             ctx_cp.add_init_script(NO_SMOOTH_SCROLL)
             cp_page = ctx_cp.new_page()
-            tracker.attach(cp_page, "desktop-coupang-active")
-            cfg_text = {"body": None}
-
-            def intercept_config(route):
-                body = config_js
-                body = body.replace("  coupangBanner: {\n    enabled: false,", "  coupangBanner: {\n    enabled: true,")
-                body = body.replace(
-                    "    title: '퇴사·이직 준비에 필요한 도서·물품 모아보기',\n    description: '쿠팡 파트너스 단축 링크를 입력하면 이 자리에 배너가 표시됩니다.',",
-                    "    title: '퇴사·이직 준비에 필요한 도서 바로 보기',\n    description: '테스트용 쿠팡 파트너스 배너 설명',")
-                body = body.replace("    url: '',\n    disclosure:", "    url: 'https://link.coupang.com/a/testBanner',\n    disclosure:")
-                cfg_text["body"] = body
-                route.fulfill(status=200, content_type="application/javascript; charset=utf-8", body=body)
-
-            cp_page.route("**/config.js", intercept_config)
+            tracker.attach(cp_page, "desktop-coupang")
             cp_page.goto(base_url, wait_until="networkidle")
             cp_state = cp_page.evaluate(
                 """() => {
@@ -1253,12 +1261,12 @@ def main():
                 }"""
             )
             check("slots.coupang_active",
-                  "coupangBanner enabled:true 시 노출 — 공식 대가성 문구·단축 링크·target=_blank·rel=noopener sponsored",
+                  "coupangBanner 활성 시 노출 — 공식 대가성 문구·단축 링크·target=_blank·rel=noopener sponsored",
                   cp_state["cpState"] == "active" and not cp_state["cpHidden"] and cp_state["cpCard"]
                   and cp_state["cpBadge"] == "쿠팡 파트너스"
-                  and cp_state["cpTitle"] == "퇴사·이직 준비에 필요한 도서 바로 보기"
-                  and cp_state["cpDesc"] == "테스트용 쿠팡 파트너스 배너 설명"
-                  and cp_state["cpHref"] == "https://link.coupang.com/a/testBanner"
+                  and cp_state["cpTitle"] == COUPANG_TITLE
+                  and cp_state["cpDesc"] == COUPANG_DESC
+                  and cp_state["cpHref"] == COUPANG_URL
                   and cp_state["cpTarget"] == "_blank"
                   and "noopener" in cp_state["cpRel"] and "sponsored" in cp_state["cpRel"]
                   and cp_state["cpCta"] == "쿠팡에서 보기"
@@ -1332,12 +1340,11 @@ def main():
                   and mobile_tab_info["promoTop"] >= mobile_tab_info["calcBottom"] - 1,
                   f"card l={mobile_tab_info['calc']['l']} r={mobile_tab_info['calc']['r']} radius={mobile_tab_info['calc']['radius']}")
 
-            # 모바일에서 쿠팡 배너 활성 시에도 넘침 0
+            # 모바일에서 쿠팡 배너 활성 상태에서도 넘침 0
             ctx_mcp = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, is_mobile=True, has_touch=True)
             ctx_mcp.add_init_script(NO_SMOOTH_SCROLL)
             mcp = ctx_mcp.new_page()
-            tracker.attach(mcp, "mobile-coupang-active")
-            mcp.route("**/config.js", intercept_config)
+            tracker.attach(mcp, "mobile-coupang")
             mcp.goto(base_url, wait_until="networkidle")
             m_inf = overflow_info(mcp)
             mcp_state = mcp.evaluate("() => ({cp: document.getElementById('coupang-banner-slot').getAttribute('data-slot-state'), cpCard: !!document.getElementById('coupang-card')})")

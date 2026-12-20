@@ -13,7 +13,7 @@
       - 대상: https://koreansumilim.github.io/ai-income-finder/
       - 링크는 새 창(target="_blank", rel="noopener")으로 열립니다.
 
-   3) 쿠팡 파트너스 배너 슬롯 — coupangBanner (기본 숨김)
+   3) 쿠팡 파트너스 배너 슬롯 — coupangBanner (2026-12-20 라이브 활성)
       - enabled: true + url 입력 시 페이지 하단에 배너가 표시되고,
         disclosure(파트너스 고지 문구)가 함께 노출됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
@@ -44,15 +44,15 @@ window.SEVERANCE_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 배너 슬롯 (기본 숨김 · enabled:true + url 입력 시 노출) */
+  /* 쿠팡 파트너스 배너 슬롯 (2026-12-20 라이브 활성 · 공식 대가성 문구 포함) */
   coupangBanner: {
-    enabled: false,
+    enabled: true,
     badge: '쿠팡 파트너스',
-    title: '퇴사·이직 준비에 필요한 도서·물품 모아보기',
-    description: '쿠팡 파트너스 단축 링크를 입력하면 이 자리에 배너가 표시됩니다.',
+    title: '성공적인 이직·면접 준비를 위한 실전 가이드',
+    description: '이직 바이블 (이준희·면접왕 이형) — 퇴사 후 다음 커리어를 준비하는 필독서',
     imageUrl: '',
     ctaLabel: '쿠팡에서 보기',
-    url: '',
+    url: 'https://link.coupang.com/a/jCZzBihqTY',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   }
 };
