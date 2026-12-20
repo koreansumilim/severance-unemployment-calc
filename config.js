@@ -14,7 +14,8 @@
       - 링크는 새 창(target="_blank", rel="noopener")으로 열립니다.
 
    3) 쿠팡 파트너스 배너 슬롯 — coupangMidBanner(중간) · coupangBanner(하단) (2026-12-20 라이브 활성)
-      - coupangMidBanner — 계산 결과 카드 바로 아래에 노출되는 은은한 추천 카드.
+      - coupangMidBanner — 입력 폼 바로 아래에 첫 로드부터 항상 노출되는 팁 카드
+        (사이트 팔레트에 맞춘 네이티브 카드 · 카드 전체가 링크 · 아래에 조용한 쿠팡 파트너스 고지 문구).
       - coupangBanner — 페이지 하단에 노출되는 배너.
       - enabled: true + url 입력 시 노출되고, disclosure(파트너스 고지 문구)가 함께 표시됩니다.
       - 링크는 새 창(target="_blank", rel="noopener sponsored")으로 열립니다.
@@ -45,14 +46,13 @@ window.SEVERANCE_CALC_CONFIG = {
     rel: 'noopener'
   },
 
-  /* 쿠팡 파트너스 중간 추천 카드 (계산 결과 바로 아래 · 2026-12-20 라이브 활성) */
+  /* 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 네이티브 팁 카드) */
   coupangMidBanner: {
     enabled: true,
-    badge: '쿠팡 파트너스',
-    title: '성공적인 이직·면접 준비를 위한 실전 가이드',
-    description: '이직 바이블 (이준희·면접왕 이형) — 퇴사 후 다음 커리어를 준비하는 필독서',
-    imageUrl: '',
-    ctaLabel: '쿠팡에서 보기',
+    kicker: '📌 이직 준비할 때 같이 보는 책',
+    title: '퇴사 후 다음 커리어, 면접 준비를 같이 챙겨 보세요',
+    description: '이직 바이블 (이준희·면접왕 이형) — 이직·면접을 준비하는 분들이 많이 찾는 실전 가이드예요.',
+    ctaLabel: '책 살펴보기',
     url: 'https://link.coupang.com/a/jCZzBihqTY',
     disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'
   },

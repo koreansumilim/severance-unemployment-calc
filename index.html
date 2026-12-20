@@ -276,6 +276,7 @@
           <!-- ==================== TAB 1: 실업급여 ==================== -->
           <div class="panel" id="panel-unemployment" role="tabpanel" aria-labelledby="tab-unemployment">
             <div class="calc-layout">
+              <div class="calc-input-col">
               <form id="unemployment-form" class="form-card" novalidate aria-label="실업급여 모의계산 입력">
                 <fieldset class="form-step">
                   <legend><span class="step-num" aria-hidden="true">1</span>이직 정보</legend>
@@ -363,6 +364,10 @@
                 </div>
               </form>
 
+              <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 사이트 톤의 팁 카드) -->
+              <div class="coupang-mid-slot" data-slot-state="off" hidden></div>
+              </div>
+
               <aside class="result-card" aria-live="polite" aria-atomic="true">
                 <div class="result-top">
                   <p class="result-eyebrow">예상 실업급여 총액</p>
@@ -403,6 +408,7 @@
           <!-- ==================== TAB 2: 퇴직금 ==================== -->
           <div class="panel" id="panel-severance" role="tabpanel" aria-labelledby="tab-severance" hidden>
             <div class="calc-layout">
+              <div class="calc-input-col">
               <form id="severance-form" class="form-card" novalidate aria-label="퇴직금 모의계산 입력">
                 <fieldset class="form-step">
                   <legend><span class="step-num" aria-hidden="true">1</span>재직 기간</legend>
@@ -447,6 +453,10 @@
                   <button type="button" class="btn btn-ghost" id="sev-reset">초기화</button>
                 </div>
               </form>
+
+              <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 사이트 톤의 팁 카드) -->
+              <div class="coupang-mid-slot" data-slot-state="off" hidden></div>
+              </div>
 
               <aside class="result-card" aria-live="polite" aria-atomic="true">
                 <div class="result-top">
@@ -496,6 +506,7 @@
           <!-- ==================== TAB 3: 연차수당 ==================== -->
           <div class="panel" id="panel-leave" role="tabpanel" aria-labelledby="tab-leave" hidden>
             <div class="calc-layout">
+              <div class="calc-input-col">
               <form id="leave-form" class="form-card" novalidate aria-label="연차수당 모의계산 입력">
                 <fieldset class="form-step">
                   <legend><span class="step-num" aria-hidden="true">1</span>통상임금</legend>
@@ -535,6 +546,10 @@
                 </div>
               </form>
 
+              <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 로드부터 항상 노출 · 사이트 톤의 팁 카드) -->
+              <div class="coupang-mid-slot" data-slot-state="off" hidden></div>
+              </div>
+
               <aside class="result-card" aria-live="polite" aria-atomic="true">
                 <div class="result-top">
                   <p class="result-eyebrow">예상 연차수당 (세전)</p>
@@ -566,10 +581,6 @@
                 </div>
               </aside>
             </div>
-          </div>
-
-          <!-- 쿠팡 파트너스 중간 추천 카드 (계산 결과 바로 아래) -->
-          <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="pending" hidden></div>
           </div>
           </div>
 

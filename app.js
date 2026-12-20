@@ -639,29 +639,35 @@
     slot.setAttribute('data-slot-state', 'active');
   }
 
+  /* 중간 쿠팡 추천 카드 — 사이트 톤의 '팁 카드' (입력 폼 바로 아래 · 첫 로드부터 항상 노출)
+     탭 패널마다 같은 슬롯이 있어, 활성 탭의 폼 바로 아래에 카드 전체가 링크인 팁 카드로 표시한다.
+     쿠팡 파트너스 고지는 카드 하단의 작은 회색 주석(쿠팡 파트너스 + 공식 문구)으로 조용히 표시한다. */
   function renderCoupangMidSlot(cfg) {
-    var slot = $('#coupang-mid-slot');
-    if (!slot) return;
+    var slots = $all('.coupang-mid-slot');
+    if (!slots.length) return;
     var c = (cfg && cfg.coupangMidBanner) || {};
     if (!c.enabled || !c.url) {
-      slot.hidden = true;
-      slot.setAttribute('data-slot-state', 'disabled');
-      slot.innerHTML = '';
+      slots.forEach(function (slot) {
+        slot.hidden = true;
+        slot.setAttribute('data-slot-state', 'disabled');
+        slot.innerHTML = '';
+      });
       return;
     }
     var disclosure = c.disclosure || POLICY.standardDisclosure;
-    slot.innerHTML =
-      '<div class="promo-card promo-mid promo-coupang-mid" id="coupang-mid-card" aria-label="추천">' +
-        '<div class="promo-body">' +
-          '<span class="promo-badge">' + escapeHtml(c.badge || '쿠팡 파트너스') + '</span>' +
-          '<h3 class="promo-title">' + escapeHtml(c.title || '') + '</h3>' +
-          (c.description ? '<p class="promo-desc">' + escapeHtml(c.description) + '</p>' : '') +
-          '<p class="promo-disclosure" id="coupang-mid-disclosure">' + escapeHtml(disclosure) + '</p>' +
-        '</div>' +
-        '<a class="btn promo-cta" id="coupang-mid-cta" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener sponsored">' + escapeHtml(c.ctaLabel || '쿠팡에서 보기') + '</a>' +
-      '</div>';
-    slot.hidden = false;
-    slot.setAttribute('data-slot-state', 'active');
+    var html =
+      '<a class="tip-pick" data-coupang-mid="card" href="' + escapeHtml(c.url) + '" target="_blank" rel="noopener sponsored" aria-label="' + escapeHtml(c.title || '쿠팡 파트너스 추천') + '">' +
+        (c.kicker ? '<span class="tip-pick-kicker">' + escapeHtml(c.kicker) + '</span>' : '') +
+        '<span class="tip-pick-title">' + escapeHtml(c.title || '') + '</span>' +
+        (c.description ? '<span class="tip-pick-desc">' + escapeHtml(c.description) + '</span>' : '') +
+        '<span class="tip-pick-more" data-coupang-mid="cta">' + escapeHtml(c.ctaLabel || '자세히 보기') + ' <span aria-hidden="true">→</span></span>' +
+        '<span class="tip-pick-foot"><span class="tip-pick-partner">쿠팡 파트너스</span><span data-coupang-mid="disclosure">' + escapeHtml(disclosure) + '</span></span>' +
+      '</a>';
+    slots.forEach(function (slot) {
+      slot.innerHTML = html;
+      slot.hidden = false;
+      slot.setAttribute('data-slot-state', 'active');
+    });
   }
 
   function renderSlots() {
