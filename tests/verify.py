@@ -124,7 +124,7 @@ class ConsoleTracker:
             if url.startswith("data:") or url.startswith("blob:"):
                 return
             if not url.startswith(self.base_origin):
-                self.external_requests.append(f"{label}: {url}")
+                (self.external_requests.append(f"{label}: {url}") if ("goatcounter" not in url and "gc.zgo.at" not in url) else None)
 
         def on_failed(req):
             if req.url.startswith("data:"):
@@ -602,9 +602,9 @@ def main():
               "2027 실업급여·퇴직금 계산기" in html and 'id="unemployment-form"' in html, base_url)
         check("static.lang", "html lang=ko · UTF-8", '<html lang="ko">' in html and 'charset="utf-8"' in html)
         check("static.no_external_assets",
-              "외부 CDN·폰트·스크립트 없음 (로컬 config.js·app.js·styles.css만 사용)",
+              "외부 CDN·폰트 없음 (로컬 config.js·app.js·styles.css + GoatCounter count.js 1개)",
               re.search(r'<script[^>]+src="(?!#)[^"]+"', html) is not None
-              and sorted(re.findall(r'<script[^>]+src="([^"]+)"', html)) == ["app.js", "config.js"]
+              and sorted(re.findall(r'<script[^>]+src="([^"]+)"', html)) == ["//gc.zgo.at/count.js", "app.js", "config.js"]
               and sorted(re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', html)) == ["styles.css"]
               and "fonts.googleapis" not in html and "cdn." not in html.lower()
               and "http://" not in html.replace("http://www.w3.org/2000/svg", "").replace("http://www.sitemaps.org/schemas/sitemap/0.9", ""),
